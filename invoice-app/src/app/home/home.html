@@ -1,0 +1,48 @@
+<!-- <p>home works!</p>
+@if(isShow){
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. At impedit dignissimos iure tempore nostrum iste odio, voluptatibus earum laboriosam molestias aspernatur, quis repellendus voluptas necessitatibus tenetur cupiditate deleniti nihil quam.</p>
+}
+
+<button (click)="show()">Show</button>
+<button (click)="hide()">Hide</button> -->
+
+
+<form [formGroup]="userForm">
+
+  <input class="form-control" type="text" placeholder="enter name" name="name" formControlName="name">
+  @if(!userForm.value.name){
+  <span style="color:red">this fields is required</span>
+  }
+
+  <input class="form-control" type="text" placeholder="enter email" name="email" formControlName="email">
+  <input class="form-control" type="text" placeholder="enter mobile" name="mobile" formControlName="mobile">
+
+  <button (click)="submitForm()">Submit</button>
+  <button (click)="resetform()">Reset</button>
+
+</form>
+
+
+
+<table class="table table-dark">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">First</th>
+      <th scope="col">Last</th>
+      <th scope="col">Handle</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for(user of users; track user){
+    <tr [ngClass]="user=='Mohit'?'bg-danger':''">
+      <th scope="row">1</th>
+      <td>{{user}}</td>
+      <td >Otto</td>
+      <td>@mdo</td>
+    </tr>
+    }
+  </tbody>
+</table>
+
+<button (click)="changeclass()">Change Class</button>
